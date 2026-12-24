@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Aetheria — Crystal Vale | Open World Adventure</title>
+<meta name="description" content="Aetheria: Crystal Vale — a complete open-world browser adventure. Explore five biomes, help the villagers, battle slimes and recover the 12 Aether Crystals.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-left">
+      <div id="hearts" aria-label="Health"></div>
+      <div id="stamina-bar"><div id="stamina-fill"></div></div>
+      <div id="hud-stats">
+        <span id="stat-crystals" title="Aether Crystals">◆ 0/12</span>
+        <span id="stat-coins" title="Coins">● 0</span>
+        <span id="stat-kills" title="Slimes defeated">✦ 0</span>
+      </div>
+    </div>
+    <div id="hud-center">
+      <div id="objective"></div>
+      <div id="toast" class="hidden"></div>
+    </div>
+    <div id="hud-right">
+      <canvas id="minimap" width="148" height="148"></canvas>
+      <div id="clock">☀ Day 1</div>
+      <div id="hud-buttons">
+        <button id="btn-sound" title="Toggle sound (N)">♪</button>
+        <button id="btn-pause" title="Pause (P)">❚❚</button>
+        <button id="btn-help" title="Help (H)">?</button>
+      </div>
+    </div>
+    <div id="interact-hint" class="hidden">Press <b>E</b> to talk</div>
+    <div id="dialog" class="hidden">
+      <div id="dialog-name"></div>
+      <div id="dialog-text"></div>
+      <div id="dialog-next">E / Click ▸</div>
+    </div>
+  </div>
+
+  <!-- Touch controls -->
+  <div id="touch-controls" class="hidden">
+    <div id="joystick"><div id="joystick-knob"></div></div>
+    <div id="touch-buttons">
+      <button id="touch-attack">⚔</button>
+      <button id="touch-interact">E</button>
+      <button id="touch-sprint">»</button>
+    </div>
+  </div>
+
+  <!-- Title screen -->
+  <div id="title-screen" class="overlay">
+    <div class="panel title-panel">
+      <div class="title-kicker">AN OPEN-WORLD BROWSER ADVENTURE</div>
+      <h1>AETHERIA</h1>
+      <div class="title-sub">— Crystal Vale —</div>
+      <p class="title-story">
+        A sky-quake shattered the Aether Crystal and scattered its
+        <b>12 shards</b> across the vale — through pine forests, sun-baked dunes,
+        frozen peaks and haunted marsh. Explore freely, help the villagers of
+        Emberbrook, fend off wild slimes, and restore the crystal at the
+        Sky Shrine before the vale fades.
+      </p>
+      <button id="btn-play" class="big-btn">▶ &nbsp;Start Exploring</button>
+      <div class="controls-grid">
+        <div><kbd>W A S D</kbd><span>Move</span></div>
+        <div><kbd>Shift</kbd><span>Sprint</span></div>
+        <div><kbd>Space</kbd> / <kbd>J</kbd><span>Sword attack</span></div>
+        <div><kbd>E</kbd><span>Talk / interact</span></div>
+        <div><kbd>P</kbd><span>Pause</span></div>
+        <div><kbd>N</kbd><span>Sound on/off</span></div>
+      </div>
+      <div class="title-foot">No downloads · No accounts · Works offline · Touch controls on mobile</div>
+    </div>
+  </div>
+
+  <!-- Pause / help -->
+  <div id="pause-screen" class="overlay hidden">
+    <div class="panel">
+      <h2 id="pause-title">Paused</h2>
+      <div class="controls-grid">
+        <div><kbd>W A S D</kbd> / <kbd>←↑↓→</kbd><span>Move</span></div>
+        <div><kbd>Shift</kbd><span>Sprint (uses stamina)</span></div>
+        <div><kbd>Space</kbd> / <kbd>J</kbd> / Click<span>Sword attack</span></div>
+        <div><kbd>E</kbd><span>Talk to villagers, read signs</span></div>
+        <div><kbd>P</kbd> / <kbd>Esc</kbd><span>Pause</span></div>
+        <div><kbd>N</kbd><span>Sound on/off</span></div>
+      </div>
+      <p class="panel-note">
+        <b>Goal:</b> recover all 12 Aether Crystals (◆ on the minimap), then
+        carry them to the Sky Shrine at the heart of the vale.
+        Villagers know where some shards fell — talk to them.
+        Slimes drop hearts and coins; chests hide bonus loot.
+      </p>
+      <button id="btn-resume" class="big-btn">Resume</button>
+      <button id="btn-restart" class="ghost-btn">Restart adventure</button>
+    </div>
+  </div>
+
+  <!-- Win screen -->
+  <div id="win-screen" class="overlay hidden">
+    <div class="panel">
+      <div class="title-kicker">THE VALE IS WHOLE AGAIN</div>
+      <h2 class="win-title">✦ Crystal Restored ✦</h2>
+      <p class="panel-note" id="win-stats"></p>
+      <button id="btn-play-again" class="big-btn">Play Again</button>
+      <button id="btn-keep-exploring" class="ghost-btn">Keep exploring</button>
+    </div>
+  </div>
+
+  <!-- Death flash -->
+  <div id="death-screen" class="overlay hidden">
+    <div class="panel">
+      <h2>You blacked out…</h2>
+      <p class="panel-note">The villagers of Emberbrook drag you back to the village square. Your crystals are safe.</p>
+      <button id="btn-respawn" class="big-btn">Wake up in Emberbrook</button>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
